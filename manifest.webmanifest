@@ -1,15 +1,16 @@
+
 {
   "id": "./",
   "name": "CA Success Tracker",
   "short_name": "CA Tracker",
-  "description": "Hindi and English study planner for CA Inter students.",
-  "lang": "en-IN",
+  "description": "Your CA Inter study companion",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f4f7fb",
   "theme_color": "#172554",
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./icon-192.png",
