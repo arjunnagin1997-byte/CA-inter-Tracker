@@ -1,11 +1,15 @@
-CA INTER 30-DAY OFFLINE TRACKER
+CA SUCCESS TRACKER — FREE STARTER V1
+Included: Hindi/English toggle, daily planner, editable syllabus tracker, revision planner, mock-test score log, local browser saving, JSON backup, PWA offline cache.
 
-This is a Progressive Web App (PWA). For Android Chrome's Install option, it must be served from a secure HTTPS website (or localhost). A file:// or content:// copy cannot be installed as an offline PWA.
+DEPLOY TO YOUR EXISTING GITHUB PAGES REPOSITORY
+1. Unzip this package.
+2. Open your GitHub repository (ca-inter-tracker).
+3. Upload/replace index.html, manifest.webmanifest and sw.js in the repository root.
+4. Commit to main and wait for Pages deployment.
+5. Open your GitHub Pages URL in Chrome once while online.
+6. Test offline mode. In Chrome menu, choose Install app / Add to Home screen if offered.
 
-SETUP:
-1. Upload the contents of this folder to a static HTTPS host (not the ZIP itself).
-2. Open the resulting https:// address in Chrome on Android.
-3. Tap Chrome menu (three dots) > Install app (or Add to Home screen).
-4. Open the installed CA Tracker once while online. It will cache the app for offline use.
-
-Progress ticks are saved in that browser/device's local storage. Clearing browser/site data can erase them.
+NOTES
+- Data stays in this browser/device; it does not sync between devices. Download Backup regularly.
+- Subject names are a starter list. Confirm the applicable ICAI syllabus and add your own chapters.
+- Not an official ICAI app. Do not enter passwords, bank details, or sensitive personal information.

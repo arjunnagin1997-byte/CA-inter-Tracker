@@ -1,54 +1,34 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123b32">
-<meta name="description" content="CA Inter 30-day study checklist">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>CA Inter 30-Day Tracker</title>
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173b68"><link rel="manifest" href="manifest.webmanifest"><title>CA Success Tracker</title>
 <style>
-:root{--green:#123b32;--mint:#e5f4ed;--bg:#f4f7f5;--text:#17231e;--muted:#65736c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:var(--green);color:white;padding:24px 18px 22px}header h1{font-size:23px;margin:0 0 6px}header p{margin:0;color:#d8e8e0;font-size:14px}
-main{max-width:650px;margin:auto;padding:16px}.card{background:white;border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 2px 10px #17392a0d}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}h2{font-size:18px;margin:0 0 12px}
-select,button{font:inherit;border-radius:10px;padding:10px 12px;border:1px solid #d5dfd9;background:white;color:var(--text)}button{cursor:pointer}
-.progress{height:10px;background:#e7eee9;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:#23845d;transition:width .2s}
-.task{display:flex;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid #edf1ee}.task:last-child{border:0}
-.task input{width:21px;height:21px;accent-color:#23845d;flex:none}.task strong{display:block;font-size:14px}.task span{font-size:13px;color:var(--muted)}
-.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.day{padding:11px 4px;text-align:center;border:1px solid #e0e8e2;border-radius:10px;background:#fafcfb}.day.done{background:var(--mint);border-color:#8bc6a7;color:#176342;font-weight:700}
-.small{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{font-size:13px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 24px}
-</style>
-</head>
-<body>
-<header><h1>CA Inter · 30-Day Tracker</h1><p>Daily discipline • Tick each task as you complete it</p></header>
-<main>
-<section class="card">
-<div class="row"><h2>Daily checklist</h2><select id="daySelect" aria-label="Select day"></select></div>
-<div class="row small"><span id="dailyCount">0 of 14 completed</span><span id="dailyPercent">0%</span></div>
-<div class="progress"><div class="bar" id="dailyBar"></div></div>
-<div id="tasks"></div><div class="actions"><button id="clearDay">Clear this day</button></div>
-</section>
-<section class="card">
-<div class="row"><h2>30-day target</h2><strong id="totalCount">0 / 30 days</strong></div>
-<p class="small">Tap a day when you have achieved your main study target.</p>
-<div class="progress"><div class="bar" id="totalBar"></div></div><div class="days" id="days"></div>
-</section>
-<section class="card"><h2>Remember</h2><p style="margin:0;line-height:1.55">Consistency matters more than perfection. Take breaks, eat properly, and get enough sleep. If one day goes off track, restart with the next session.</p></section>
-</main>
-<footer>Ticks are saved on this device. Install once, then use offline.</footer>
+:root{--n:#173b68;--b:#2563eb;--bg:#f3f6fb;--line:#e2e8f0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#172033;font:15px system-ui}header{background:var(--n);color:white;padding:20px max(16px,calc((100% - 1000px)/2));display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.brand{font-size:23px;font-weight:800}main{max-width:1000px;margin:18px auto;padding:0 14px}.tabs{display:flex;gap:7px;overflow:auto;margin-bottom:14px}button{border:0;border-radius:9px;padding:10px 13px;background:var(--b);color:white;font-weight:650;cursor:pointer}.tabs button{background:#e3eaf4;color:var(--n);white-space:nowrap}.tabs button.active{background:var(--n);color:white}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.num{font-size:25px;font-weight:800;color:var(--n)}h2{font-size:19px;margin:0 0 12px}.row{display:flex;gap:9px;align-items:end;flex-wrap:wrap}.field{flex:1;min-width:140px}label{display:block;color:#68758a;font-size:13px;margin:7px 0 4px}input,select{width:100%;padding:10px;border:1px solid #ccd6e2;border-radius:9px;background:white;font:inherit}.item{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}.item input[type=checkbox]{width:18px}.grow{flex:1}.muted{color:#68758a;font-size:13px}.danger{background:#fff0f0;color:#9b2222}.secondary{background:#e8eef7;color:var(--n)}.bar{height:9px;background:#e8edf4;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#13845b}.hide{display:none}.notice{background:#fff8e6;padding:12px;border-radius:10px;font-size:13px;color:#72551b}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}footer{text-align:center;color:#68758a;font-size:12px;padding:20px}@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}header{padding:16px}}
+</style></head><body>
+<header><div><div class="brand">📘 CA Success Tracker</div><div id="tag">CA Inter की तैयारी — एक दिन, एक कदम</div></div><div><button class="secondary" id="lang">English</button> <button class="secondary" id="backup">Backup</button></div></header>
+<main><nav class="tabs"><button class="active" data-tab="dash">Dashboard</button><button data-tab="planner">Daily Planner</button><button data-tab="syllabus">Syllabus</button><button data-tab="revision">Revision</button><button data-tab="tests">Mock Tests</button></nav>
+<section id="dash"><div class="stats"><div class="stat"><div class="muted" data-hi="आज के घंटे" data-en="Hours today">आज के घंटे</div><div class="num" id="hours">0</div></div><div class="stat"><div class="muted" data-hi="पूरे कार्य" data-en="Tasks done">पूरे कार्य</div><div class="num" id="tasksdone">0/0</div></div><div class="stat"><div class="muted" data-hi="सिलेबस" data-en="Syllabus">सिलेबस</div><div class="num" id="percent">0%</div></div><div class="stat"><div class="muted" data-hi="मॉक टेस्ट" data-en="Mock tests">मॉक टेस्ट</div><div class="num" id="testsnum">0</div></div></div><div class="card" style="margin-top:13px"><h2 data-hi="सिलेबस प्रगति" data-en="Syllabus progress">सिलेबस प्रगति</h2><div class="bar"><i id="progress" style="width:0%"></i></div><p id="todaylist" class="muted">आज के कार्य Daily Planner में जोड़ें।</p></div><div class="notice">डेटा इसी डिवाइस के ब्राउज़र में सेव होता है। डिवाइस बदलने से पहले Backup लें। यह ICAI का आधिकारिक ऐप नहीं है।</div></section>
+<section id="planner" class="hide"><div class="card"><h2>Daily Study Planner</h2><div class="row"><div class="field"><label>Subject</label><select id="ts"></select></div><div class="field"><label>Topic / Task</label><input id="tn" placeholder="उदा. AS revision"></div><div class="field"><label>Hours</label><input id="th" type="number" min=".25" max="15" step=".25" value="1"></div><button id="addtask">Add</button></div><div id="tasklist"></div></div></section>
+<section id="syllabus" class="hide"><div class="card"><h2>Syllabus Tracker</h2><p class="muted">Starter subject list है। अपने लागू ICAI syllabus के अनुसार topics जोड़ें।</p><div class="row"><div class="field"><label>Subject</label><select id="cs"></select></div><div class="field"><label>Chapter / Topic</label><input id="cn"></div><button id="addchapter">Add</button></div><div id="chapterlist"></div></div></section>
+<section id="revision" class="hide"><div class="card"><h2>Revision Planner</h2><div class="row"><div class="field"><label>Subject</label><select id="rs"></select></div><div class="field"><label>Topic</label><input id="rn"></div><div class="field"><label>Revision date</label><input id="rd" type="date"></div><button id="addrev">Add</button></div><div id="revlist"></div></div></section>
+<section id="tests" class="hide"><div class="card"><h2>Mock Test Analysis</h2><div class="row"><div class="field"><label>Subject</label><select id="ms"></select></div><div class="field"><label>Date</label><input id="md" type="date"></div><div class="field"><label>Marks (0–100)</label><input id="mm" type="number" min="0" max="100"></div><button id="addtest">Save</button></div><div id="testlist"></div></div></section><footer>CA Success Tracker • Free starter build</footer></main>
 <script>
-const schedule=[["6:00 AM","Wake up and get ready"],["6:30–8:30 AM","Study session 1"],["8:30–9:00 AM","Breakfast"],["9:00–11:00 AM","Study session 2"],["11:00–11:30 AM","Break"],["11:30 AM–1:30 PM","Study session 3"],["1:30–2:30 PM","Lunch and rest"],["2:30–4:30 PM","Study session 4"],["4:30–5:00 PM","Break"],["5:00–7:00 PM","Study session 5"],["7:00–8:00 PM","Dinner and refresh"],["8:00–9:30 PM","Revision and question practice"],["9:30–10:00 PM","Plan tomorrow"],["10:30 PM","Sleep"]];
-const KEY="caInter30DayTrackerV1";let data={checks:{},days:[]};try{data=Object.assign(data,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}if(!data.checks)data.checks={};if(!Array.isArray(data.days))data.days=[];let current=1;const $=id=>document.getElementById(id);
-function save(){localStorage.setItem(KEY,JSON.stringify(data))}
-function renderTasks(){$("tasks").innerHTML="";schedule.forEach((item,i)=>{const label=document.createElement("label");label.className="task";const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!(data.checks[current]&&data.checks[current][i]);cb.addEventListener("change",()=>{if(!data.checks[current])data.checks[current]={};data.checks[current][i]=cb.checked;save();updateDaily()});const txt=document.createElement("div"),time=document.createElement("strong"),desc=document.createElement("span");time.textContent=item[0];desc.textContent=item[1];txt.append(time,desc);label.append(cb,txt);$("tasks").append(label)});updateDaily()}
-function updateDaily(){const count=Object.values(data.checks[current]||{}).filter(Boolean).length,pct=Math.round(count/schedule.length*100);$("dailyCount").textContent=count+" of "+schedule.length+" completed";$("dailyPercent").textContent=pct+"%";$("dailyBar").style.width=pct+"%"}
-function renderDays(){$("days").innerHTML="";for(let n=1;n<=30;n++){const b=document.createElement("button");b.className="day"+(data.days.includes(n)?" done":"");b.textContent=(data.days.includes(n)?"✓ ":"")+n;b.addEventListener("click",()=>{data.days=data.days.includes(n)?data.days.filter(x=>x!==n):[...data.days,n];save();renderDays()});$("days").append(b)}$("totalCount").textContent=data.days.length+" / 30 days";$("totalBar").style.width=data.days.length/30*100+"%"}
-for(let n=1;n<=30;n++){const o=document.createElement("option");o.value=n;o.textContent="Day "+n;$("daySelect").append(o)}
-$("daySelect").addEventListener("change",e=>{current=Number(e.target.value);renderTasks()});$("clearDay").addEventListener("click",()=>{if(confirm("Clear all ticks for Day "+current+"?")){delete data.checks[current];save();renderTasks()}});renderTasks();renderDays();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
-</script>
-</body></html>
+const subs=["Advanced Accounting","Corporate and Other Laws","Taxation","Cost and Management Accounting","Auditing and Ethics","Financial Management and Strategic Management"],$=x=>document.getElementById(x),today=()=>new Date().toISOString().slice(0,10);
+let d=JSON.parse(localStorage.getItem("cast_v1")||'{"tasks":[],"chapters":[],"revs":[],"tests":[]}'),lang="hi";
+["ts","cs","rs","ms"].forEach(id=>$(id).innerHTML=subs.map(s=>`<option>${s}</option>`).join(""));
+function save(){localStorage.setItem("cast_v1",JSON.stringify(d));render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelector(".tabs").onclick=e=>{let b=e.target.closest("[data-tab]");if(!b)return;document.querySelectorAll("main section").forEach(s=>s.classList.toggle("hide",s.id!==b.dataset.tab));document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b))};
+$("lang").onclick=()=>{lang=lang==="hi"?"en":"hi";document.querySelectorAll("[data-hi]").forEach(x=>x.textContent=x.dataset[lang]);$("lang").textContent=lang==="hi"?"English":"हिन्दी"};
+$("addtask").onclick=()=>{if(!$("tn").value.trim())return;let h=+$("th").value;if(h<=0||h>15)return alert("Enter valid hours");d.tasks.push({id:Date.now(),date:today(),s:$("ts").value,n:$("tn").value.trim(),h,done:false});$("tn").value="";save()};
+$("addchapter").onclick=()=>{if(!$("cn").value.trim())return;d.chapters.push({id:Date.now(),s:$("cs").value,n:$("cn").value.trim(),done:false});$("cn").value="";save()};
+$("addrev").onclick=()=>{if(!$("rn").value.trim()||!$("rd").value)return;d.revs.push({id:Date.now(),s:$("rs").value,n:$("rn").value.trim(),date:$("rd").value,done:false});$("rn").value="";save()};
+$("addtest").onclick=()=>{let m=$("mm").value;if(!$("md").value||m===""||+m<0||+m>100)return alert("Enter date and marks 0–100");d.tests.push({id:Date.now(),s:$("ms").value,date:$("md").value,marks:+m});$("mm").value="";save()};
+document.addEventListener("change",e=>{let x=e.target;if(x.dataset.task){let a=d.tasks.find(v=>v.id==x.dataset.task);a.done=x.checked}if(x.dataset.chapter){let a=d.chapters.find(v=>v.id==x.dataset.chapter);a.done=x.checked}if(x.dataset.rev){let a=d.revs.find(v=>v.id==x.dataset.rev);a.done=x.checked}save()});
+document.addEventListener("click",e=>{let x=e.target;if(x.dataset.del){let [type,id]=x.dataset.del.split(":");d[type]=d[type].filter(v=>v.id!=id);save()}});
+function listItem(obj,type,detail,checked=false){return `<div class="item">${checked?`<input type="checkbox" data-${type}="${obj.id}" ${obj.done?"checked":""}>`:""}<div class="grow"><b>${esc(obj.n||obj.s)}</b><div class="muted">${esc(detail)}</div></div>${obj.marks!==undefined?`<b>${obj.marks}%</b>`:""}<button class="danger" data-del="${type==="task"?"tasks":type==="chapter"?"chapters":type==="rev"?"revs":"tests"}:${obj.id}">×</button></div>`}
+function render(){let t=d.tasks.filter(x=>x.date===today()),done=t.filter(x=>x.done),p=d.chapters.length?Math.round(d.chapters.filter(x=>x.done).length*100/d.chapters.length):0;$("hours").textContent=done.reduce((a,x)=>a+x.h,0).toFixed(1);$("tasksdone").textContent=done.length+"/"+t.length;$("percent").textContent=p+"%";$("testsnum").textContent=d.tests.length;$("progress").style.width=p+"%";$("todaylist").innerHTML=t.length?t.map(x=>`<div class="item">${x.done?"✅":"▫️"} <span class="grow">${esc(x.n)} <small class="muted">(${esc(x.s)})</small></span><small>${x.h}h</small></div>`).join(""):"आज के कार्य Daily Planner में जोड़ें।";
+$("tasklist").innerHTML=d.tasks.slice().reverse().map(x=>listItem(x,"task",x.s+" • "+x.date+" • "+x.h+"h",true)).join("")||'<p class="muted">No tasks yet.</p>';
+$("chapterlist").innerHTML=d.chapters.map(x=>listItem(x,"chapter",x.s,true)).join("")||'<p class="muted">Add chapters/topics to start.</p>';
+$("revlist").innerHTML=d.revs.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>listItem(x,"rev",x.s+" • "+x.date,true)).join("")||'<p class="muted">No revision topics yet.</p>';
+$("testlist").innerHTML=d.tests.slice().reverse().map(x=>listItem({id:x.id,n:x.s,marks:x.marks},"test",x.date)).join("")||'<p class="muted">No mock tests logged.</p>'}
+$("backup").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));a.href=u;a.download="ca-success-tracker-backup.json";a.click();URL.revokeObjectURL(u)};
+render();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
